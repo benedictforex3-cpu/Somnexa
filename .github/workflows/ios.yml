@@ -1,0 +1,28 @@
+name: Build Somnexa iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [ios/**, .github/workflows/ios.yml]
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Compile iOS Simulator app
+        run: |
+          xcodebuild -project ios/Somnexa.xcodeproj -scheme Somnexa -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/Somnexa.app Somnexa-iOS-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Somnexa-iOS-Simulator
+          path: Somnexa-iOS-Simulator.zip
+          if-no-files-found: error
