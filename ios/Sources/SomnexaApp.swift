@@ -1,5 +1,5 @@
+import SafariServices
 import SwiftUI
-import WebKit
 
 @main
 struct SomnexaApp: App {
@@ -8,50 +8,41 @@ struct SomnexaApp: App {
     }
 }
 
-struct SomnexaView: UIViewRepresentable {
-    private static let home = URL(string: "https://somnexahealth.netlify.app/")!
+struct SomnexaView: View {
+    private static let home = URL(string: "https://somna-sleep-health.rationalflame3.chatgpt.site/")!
+    @State private var showingSomnexa = true
+    @Environment(\.openURL) private var openURL
 
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    func makeUIView(context: Context) -> WKWebView {
-        let configuration = WKWebViewConfiguration()
-        configuration.websiteDataStore = .default()
-        let webView = WKWebView(frame: .zero, configuration: configuration)
-        webView.navigationDelegate = context.coordinator
-        webView.uiDelegate = context.coordinator
-        webView.allowsBackForwardNavigationGestures = true
-        webView.load(URLRequest(url: Self.home))
-        return webView
-    }
-
-    func updateUIView(_ view: WKWebView, context: Context) {}
-
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
-        private func isSomnexa(_ url: URL) -> Bool {
-            url.scheme == "https" && url.host == SomnexaView.home.host &&
-                (url.port == nil || url.port == 443)
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "moon.stars.fill")
+                .font(.system(size: 48))
+                .foregroundStyle(.purple)
+                .accessibilityHidden(true)
+            Text("Somnexa").font(.largeTitle.bold())
+            Button("Open Somnexa") { showingSomnexa = true }
+                .buttonStyle(.borderedProminent)
+            Button("Open in browser") { openURL(Self.home) }
+                .buttonStyle(.bordered)
         }
-
-        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
-                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-            guard let url = action.request.url else { decisionHandler(.cancel); return }
-            if action.targetFrame?.isMainFrame == false { decisionHandler(.allow); return }
-            if isSomnexa(url) { decisionHandler(.allow); return }
-            if action.navigationType == .linkActivated,
-               let scheme = url.scheme, ["https", "mailto"].contains(scheme) {
-                UIApplication.shared.open(url)
-            }
-            decisionHandler(.cancel)
-        }
-
-        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
-                     for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-            guard action.targetFrame == nil, let url = action.request.url else { return nil }
-            if isSomnexa(url) { webView.load(action.request) }
-            else if let scheme = url.scheme, ["https", "mailto"].contains(scheme) {
-                UIApplication.shared.open(url)
-            }
-            return nil
+        .padding()
+        .sheet(isPresented: $showingSomnexa) {
+            SomnexaBrowser(url: Self.home)
+                .ignoresSafeArea()
         }
     }
+}
+
+struct SomnexaBrowser: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        let configuration = SFSafariViewController.Configuration()
+        configuration.barCollapsingEnabled = true
+        let browser = SFSafariViewController(url: url, configuration: configuration)
+        browser.dismissButtonStyle = .close
+        return browser
+    }
+
+    func updateUIViewController(_ browser: SFSafariViewController, context: Context) {}
 }
