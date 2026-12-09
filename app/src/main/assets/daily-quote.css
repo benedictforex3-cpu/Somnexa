@@ -1,0 +1,6 @@
+.daily-sleep-quote{position:fixed;z-index:20;inset:auto 16px 16px auto;width:min(370px,calc(100% - 32px));padding:20px 46px 20px 22px;border:1px solid var(--border);border-radius:18px;background:var(--white,#fff);color:var(--ink);box-shadow:0 10px 35px #101b3733}
+.daily-sleep-quote h2{font-size:14px;margin:0 0 10px;color:var(--accent)}
+.daily-sleep-quote blockquote{font-size:17px;line-height:1.5;margin:0}
+.daily-sleep-quote p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.daily-sleep-quote button{position:absolute;inset:8px 8px auto auto;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.daily-sleep-quote button:hover,.daily-sleep-quote button:focus-visible{background:var(--lav)}

@@ -1,0 +1,13 @@
+.offline-page{width:min(560px,calc(100% - 32px));margin:32px auto}
+.workspace-card{margin-top:16px}
+.workspace-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.workspace-events .card{overflow-wrap:anywhere}
+.workspace-events .card p{white-space:pre-wrap}
+@media print{
+  body.print-sleep-report .sidebar,body.print-sleep-report header,body.print-sleep-report footer,
+  body.print-sleep-report .page-head,body.print-sleep-report .report-actions,body.print-sleep-report #dailySleepQuote,
+  body.print-sleep-report #toast,body.print-sleep-report #somnexaAlert{display:none!important}
+  body.print-sleep-report .shell{display:block}
+  body.print-sleep-report #content{padding:0;max-width:none}
+  body.print-sleep-report .card{background:white;color:black;box-shadow:none}
+}

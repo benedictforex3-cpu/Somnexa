@@ -1,5 +1,5 @@
-# Somnexa Android
+# Somnexa for Android
 
-Native Android launcher application for the existing HTTPS Somnexa website: https://somnexahealth.netlify.app/. The existing website supplies authentication and functionality; the app does not bypass guardian verification or research consent and does not bundle credentials.
+The APK includes a snapshot of the full Somnexa web interface. Its screens load from packaged assets and continue to use the existing Supabase backend. Google Calendar setup and confirmation email links use the system browser. Android notifications use a native channel while the app is running. The in-app timer does not schedule background alarms.
 
-GitHub Actions builds a debug-signed Android APK on a push to `main` or via the workflow's Run workflow button. Download the `Somnexa-Android-APK` artifact after the build succeeds. This is for testing, not a Play Store release. Actual device login, email redirects, export behavior and permissions must be tested. Native background alarms and notification channels are not implemented in this wrapper.
+GitHub Actions builds a debug-signed test APK for devices running Android 7 or later. Future changes to the bundled interface require a new APK.
