@@ -9,7 +9,7 @@ struct SomnexaApp: App {
 }
 
 struct SomnexaView: View {
-    private static let home = URL(string: "https://somna-sleep-health.rationalflame3.chatgpt.site/")!
+    private static let home = URL(string: "https://somnexahealth.netlify.app/")!
     @State private var showingSomnexa = true
     @Environment(\.openURL) private var openURL
 
